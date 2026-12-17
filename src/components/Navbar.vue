@@ -19,8 +19,9 @@ const { isScrolled, mobileMenuOpen } = storeToRefs(commonStore);
 
             <!-- Desktop Menu -->
             <div class="hidden md:flex gap-8">
-                <a v-for="link in commonStore.NAV_LINKS" :href="link.href" :key="link.name" @click="commonStore.scrollToSection(link.id)"
-                    class="text-sm font-medium hover:text-brand transition-colors">
+                <a v-for="link in commonStore.NAV_LINKS" :key="link.name" :href="link.href"
+                    :data-scroll="link.id"
+                    class="text-sm font-medium hover:text-brand transition-colors cursor-pointer">
                     {{ link.name }}
                 </a>
             </div>

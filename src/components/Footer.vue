@@ -20,7 +20,7 @@ import { Github, Linkedin, Mail } from 'lucide-vue-next';
 					class="text-gray-500 hover:text-brand transition-colors cursor-pointer">
 					<Linkedin class="w-5 h-5" />
 				</a>
-				<a href="mailto:marcoceniza@gmail.com"
+				<a href="mailto:marcoceniza15@gmail.com"
 					class="text-gray-500 hover:text-brand transition-colors cursor-pointer">
 					<Mail class="w-5 h-5" />
 				</a>

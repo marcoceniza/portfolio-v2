@@ -12,8 +12,9 @@ const { mobileMenuOpen } = storeToRefs(commonStore);
         leave-from-class="opacity-100 translate-x-0" leave-to-class="opacity-0 translate-x-full">
         <div v-if="mobileMenuOpen"
             class="fixed inset-0 z-40 bg-bg flex flex-col items-center justify-center gap-8 md:hidden">
-            <a v-for="link in commonStore.NAV_LINKS" :key="link.name" :href="link.href" @click="mobileMenuOpen = false"
-                class="text-2xl font-display font-bold hover:text-brand transition-colors">
+            <a v-for="link in commonStore.NAV_LINKS" :key="link.name" :href="link.href"
+                :data-scroll="link.id"
+                class="text-2xl font-display font-bold hover:text-brand transition-colors cursor-pointer">
                 {{ link.name }}
             </a>
         </div>

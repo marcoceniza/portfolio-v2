@@ -5,14 +5,13 @@ import { Github, Linkedin, Mail } from 'lucide-vue-next';
 <template>
 	<section id="contact" class="py-24 max-sm:py-16 bg-card/30">
 		<div class="max-w-7xl mx-auto px-6">
-			<div class="grid lg:grid-cols-2 gap-16">
+			<div class="grid lg:grid-cols-2 gap-16" data-animate>
 				<div>
-					<h2 class="text-4xl md:text-5xl font-display font-bold mb-6">
+					<h2 class="text-4xl md:text-5xl font-display font-bold mb-6 section-header">
 						Let's <span class="text-brand">Connect</span>
 					</h2>
 					<p class="text-gray-400 text-lg mb-10 leading-relaxed">
-						If you have any questions or inquiries, please feel free to fill in the form below.
-						I'll get back to you as soon as possible to assist you further.
+						Have a project in mind or looking for a developer to join your team? I'd love to hear from you. Feel free to reach out and let's discuss how I can help.
 					</p>
 
 					<div class="space-y-8">
@@ -23,7 +22,7 @@ import { Github, Linkedin, Mail } from 'lucide-vue-next';
 							</div>
 							<div>
 								<h4 class="text-white font-bold mb-1">Email Me</h4>
-								<p class="text-gray-400">marcoceniza15@gmail.com</p>
+								<p class="text-gray-400"><a href="mailto:marcoceniza15@gmail.com" class="text-brand hover:underline">marcoceniza15@gmail.com</a></p>
 							</div>
 						</div>
 						<div class="flex items-start gap-4">
@@ -33,7 +32,12 @@ import { Github, Linkedin, Mail } from 'lucide-vue-next';
 							</div>
 							<div>
 								<h4 class="text-white font-bold mb-1">LinkedIn</h4>
-								<p class="text-gray-400">linkedin.com/in/marcoceniza</p>
+								<p class="text-gray-400">
+									<a href="https://linkedin.com/in/marcoceniza" target="_blank"
+										class="text-brand hover:underline transition-colors cursor-pointer">
+										linkedin.com/in/marcoceniza
+									</a>
+								</p>
 							</div>
 						</div>
 						<div class="flex items-start gap-4">
@@ -43,7 +47,12 @@ import { Github, Linkedin, Mail } from 'lucide-vue-next';
 							</div>
 							<div>
 								<h4 class="text-white font-bold mb-1">GitHub</h4>
-								<p class="text-gray-400">github.com/marcoceniza</p>
+								<p class="text-gray-400">
+									<a href="https://github.com/marcoceniza" target="_blank"
+										class="text-brand hover:underline transition-colors cursor-pointer">
+										github.com/marcoceniza
+									</a>
+								</p>
 							</div>
 						</div>
 					</div>

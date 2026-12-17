@@ -9,21 +9,51 @@ import ContactSection from '@/components/ContactSection.vue'
 import Footer from '@/components/Footer.vue'
 import { useCommonStore } from '@/stores/commonStore'
 
-const { handleScroll, typeWriter } = useCommonStore()
+const { handleScroll, typeWriter, scrollToSection } = useCommonStore()
+
+let observer = null
+
+const handleNavLinkClick = (e) => {
+    const link = e.target.closest('[data-scroll]')
+    if (!link) return
+    e.preventDefault()
+    scrollToSection(link.getAttribute('data-scroll'))
+}
 
 onMounted(() => {
-    const srList = ['#about', '#works', '#contact'];
+    window.addEventListener('scroll', handleScroll)
+    typeWriter()
 
-    srList.forEach(className => {
-        ScrollReveal().reveal(className, { delay: 500 });
-    });
+    // Intersection Observer for section reveal animations
+    const animatedElements = document.querySelectorAll('[data-animate]')
 
-    window.addEventListener('scroll', handleScroll);
-    typeWriter();
+    observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in')
+                    observer.unobserve(entry.target)
+                }
+            })
+        },
+        {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px',
+        }
+    )
+
+    animatedElements.forEach((el) => observer.observe(el))
+
+    // Delegated handler — covers desktop, mobile menu, and hero CTA links
+    document.addEventListener('click', handleNavLinkClick)
 })
 
 onUnmounted(() => {
-    window.removeEventListener('scroll', handleScroll);
+    window.removeEventListener('scroll', handleScroll)
+    document.removeEventListener('click', handleNavLinkClick)
+    if (observer) {
+        observer.disconnect()
+    }
 })
 </script>
 
